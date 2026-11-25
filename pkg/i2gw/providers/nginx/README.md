@@ -9,7 +9,12 @@ To specify the name of the Ingress class to select, use `--nginx-ingress-class=n
 ## Supported Resources
 
 * **Ingress** - Core Kubernetes Ingress resources with NGINX-specific annotations
-* **Service** - Kubernetes Services referenced by Ingress backend configurations
+* **Service** - Kubernetes Services referenced by Ingress and custom resource backends
+* **VirtualServer** (`k8s.nginx.org/v1`) - Host/TLS routing, matches, weighted splits, rewrites, redirects, headers, gRPC, BackendTLS, and session persistence
+* **VirtualServerRoute** (`k8s.nginx.org/v1`) - Delegated subroutes (direct `route` reference and `routeSelector`, including cross-namespace routes)
+* **TransportServer** (`k8s.nginx.org/v1`) - TLS Passthrough (`TLSRoute`), TLS Termination (`TLSRoute`), TCP (`TCPRoute`), and UDP (`UDPRoute`)
+* **GlobalConfiguration** (`k8s.nginx.org/v1`) - Custom HTTP, HTTPS, TLS, TCP, and UDP listener definitions
+* **Policy** (`k8s.nginx.org/v1`) - `accessControl` (`AccessPolicy` with `--emitter=nginx`), `cors`, `hsts`, `ingressMTLS`, `egressMTLS`, and `externalAuth` (unsupported sub-specs emit warnings)
 
 ## Supported Annotations
 
@@ -28,6 +33,8 @@ To specify the name of the Ingress class to select, use `--nginx-ingress-class=n
 * `nginx.org/hsts-max-age` - HSTS max-age directive
 * `nginx.org/hsts-include-subdomains` - HSTS includeSubDomains directive
 * `nginx.org/client-max-body-size` - Set maximum request body size
+* `nginx.org/client-body-buffer-size` - Set request body buffer size
+* `nginx.org/policies` / `nginx.com/policies` - Reference `k8s.nginx.org/v1` Policy resources
 
 ## Usage
 
